@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-solo="trumps" data-site-name="Wikipedia Top Trumps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wikipedia Top Trumps</title>
+<meta name="description" content="Top Trumps with real Wikipedia statistics: pageviews, languages, references, editors and more.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="#" aria-label="Wikipedia Top Trumps, home"><span class="logo-mark" aria-hidden="true">W</span><span class="logo-text">Wikipedia Top Trumps</span></a>
+    <nav class="head-nav" aria-label="Main">
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1">
+  <div class="loading" id="loading" role="status" aria-live="polite">
+    <p class="loading-title">Loading topics</p>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="loading-bar"></div></div>
+    <p class="loading-bytes" id="loading-bytes">Starting</p>
+  </div>
+</main>
+
+<section id="about" class="wrap about" hidden tabindex="-1" aria-labelledby="about-title">
+  <h1 id="about-title" class="view-title">About</h1>
+  <p>Top Trumps played with statistics collected from Wikipedia ahead of time. Nothing is sent anywhere: scores and streaks stay in this browser.</p>
+  <p class="about-version" id="about-version"></p>
+
+  <div id="method">
+    <h2>How the numbers are measured</h2>
+<h3>Where the numbers come from</h3>
+<p>Every figure was collected once, on 3 and 4 December 2026, from the Wikipedia, Wikidata and Wikimedia APIs, and is stored with the site. Nothing is fetched while you play. The dataset has 982 hand-picked topics.</p>
+
+<h3>Article length across languages</h3>
+<p>Raw page size in bytes is a poor yardstick: Russian or Hindi letters take two or three bytes each, Chinese packs a word into one or two characters, and some wikis carry far more markup and tables than others. So lengths are measured in four steps.</p>
+<ol>
+<li>Plain text. Each article's text is taken from Wikipedia's own plain-text extract (TextExtracts), which drops markup, infoboxes and tables.</li>
+<li>Prose only. Everything from the first "See also", "References", "External links", "Bibliography" or similar section onward is cut (headings recognised in about 60 languages), along with citation markers and short lines such as lists and captions. What is left is counted in characters, ignoring spaces.</li>
+<li>Verbosity. Languages need different numbers of characters to say the same thing. Each language's count is multiplied by a factor from the Universal Declaration of Human Rights, a text translated into hundreds of languages: the length of the English version divided by the length of that language's version. Results are given in "English-equivalent characters". 216 languages have a UDHR factor; the others use the median factor of languages in the same script.</li>
+<li>Which editions. Prose is measured for the 5 largest non-English editions by page size, then for every further edition that could plausibly overtake the leader given its size, until none can.</li>
+</ol>
+<p>Combined length adds up all editions. Editions that were not measured directly are estimated from their page size, using the typical prose-per-byte ratio of that language. It is an estimate.</p>
+
+<h3>The other statistics</h3>
+<ul>
+<li>Monthly pageviews: English Wikipedia views by people (not bots) in November 2026.</li>
+<li>Language editions: Wikipedia language editions with an article on the topic, from Wikidata (Simple English not counted).</li>
+<li>English article length: words of prose in the English article, measured as above.</li>
+<li>References: footnotes in the English article's source, counting each &lt;ref&gt; and each distinct short citation ({{sfn}}), not repeated uses of the same footnote.</li>
+<li>Images: distinct image files named in the English article's source. Icons added by templates are not counted.</li>
+<li>Incoming links: English articles that link directly to the topic's title, from Wikipedia's search index. Links that go through a redirect (for example "Napoleon Bonaparte") are not counted.</li>
+<li>Unique editors: accounts and IP addresses that have ever edited the English article.</li>
+</ul>
+
+  </div>
+
+  <h2>Image credits</h2>
+  <p class="muted">Every image used on a card, with its author and licence. Click a file name to see it on Wikimedia Commons.</p>
+  <ul class="credits" id="credits"><li class="muted">Loading</li></ul>
+
+  <p class="licence-line">Article text and statistics come from Wikipedia, Wikidata and Wikimedia, available under the Creative Commons Attribution-ShareAlike licence (CC BY-SA).</p>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>Data from Wikipedia and Wikidata, CC BY-SA.</span>
+    <a href="#about">About and credits</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
