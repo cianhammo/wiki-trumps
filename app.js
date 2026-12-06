@@ -307,7 +307,8 @@
       var r = { player: c.player, opp: c.opp, k: k, pv: pv, ov: ov, outcome: compareVals(pv, ov) };
       st.rounds.push(r);
       st.cycle.push(k);
-      if (st.cycle.length >= PROP_KEYS.length) st.cycle = [];
+      // Refill once only one property is left, so no round is a forced single choice.
+      if (st.cycle.length >= PROP_KEYS.length - 1) st.cycle = [];
       st.cur = null;
       return r;
     }
@@ -1099,7 +1100,9 @@
     var tallyNode = el('p', { class: 'score', title: 'Won, drawn, lost', text: wdl(st) });
     var table = el('div', { class: 'stat-table', role: 'group', 'aria-label': 'Pick a property' });
     var head = el('div', { class: 'st-row st-head', 'aria-hidden': 'true' },
-      el('span', { class: 'st-label', text: 'Property' }), el('span', { class: 'st-you', text: 'You' }), el('span', { class: 'st-them', text: 'Them' }));
+      el('span', { class: 'st-label', text: 'Property' }),
+      el('span', { class: 'st-you st-side' }, el('span', { class: 'st-side-tag', text: 'You' }), el('span', { class: 'st-side-name', text: cur.player.t })),
+      el('span', { class: 'st-them st-side' }, el('span', { class: 'st-side-tag', text: 'Them' }), el('span', { class: 'st-side-name', text: cur.opp.t })));
     table.appendChild(head);
     var picked = false;
     var rowNodes = {};
@@ -1137,6 +1140,8 @@
         rn.row.classList.add('st-revealed');
         var res = C.compareVals(cur.player.s[key], cur.opp.s[key]);
         if (res) rn.row.classList.add('res-' + res);
+        if (res === 'win') rn.you.classList.add('is-higher');
+        if (res === 'loss') rn.them.classList.add('is-higher');
         if (rn.row.tagName === 'BUTTON') {
           rn.row.setAttribute('aria-label', C.propByKey(key).label + ': you ' + C.formatNum(cur.player.s[key]) +
             ', them ' + C.formatNum(cur.opp.s[key]) + (res ? ', ' + (res === 'win' ? 'you win' : res === 'loss' ? 'they win' : 'draw') : '') +
